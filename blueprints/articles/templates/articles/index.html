@@ -1,0 +1,29 @@
+﻿{% extends "base.html" %}
+{% block title %}Articles{% endblock %}
+{% block content %}
+    <section class="page-heading articles-heading">
+        <div>
+            <p class="eyebrow">From the community</p>
+            <h1>Articles</h1>
+            <p class="subtitle">Ideas, stories, and useful things people have shared.</p>
+        </div>
+        <a class="button" href="{{ url_for('articles_bp.add_article') }}">Write an article</a>
+    </section>
+    <div class="article-list">
+        {% for article in articles %}
+            <article class="article-card">
+                <span class="category-pill">{{ category_names.get(article.cid_fk, "Unknown category") }}</span>
+                <h2 class="article-title">{{ article.title }}</h2>
+                <div class="article-content">{{ article.content }}</div>
+                {% if current_user.is_authenticated and current_user.uid == article.uid_fk %}
+                    <div class="article-actions">
+                        <a class="text-link" href="{{ url_for('articles_bp.edit_article', aid=article.aid) }}">Edit article</a>
+                        <form class="inline-form" method="post" action="{{ url_for('articles_bp.delete_article', aid=article.aid) }}">
+                            <button class="button-danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+{% endblock %}

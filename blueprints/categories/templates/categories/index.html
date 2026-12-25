@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+    <section class="page-heading">
+        <p class="eyebrow">Browse the community</p>
+        <h1>Find your topic</h1>
+        <p class="subtitle">Choose a category to see articles from the community.</p>
+    </section>
+    <div class="category-grid">
+        {% for category in categories %}
+            <a class="category-card" href="{{ url_for('categories_bp.category_articles', cid=category.cid) }}">
+                <span class="category-label">Topic</span>
+                <h2>{{ category.name }}</h2>
+                <span class="category-link">See articles <span aria-hidden="true">→</span></span>
+            </a>
+        {% endfor %}
+    </div>
+{% endblock %}

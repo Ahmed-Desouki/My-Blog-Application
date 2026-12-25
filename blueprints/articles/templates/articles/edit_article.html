@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% block title %}Edit Article{% endblock %}
+{% block content %}
+    <h1>Edit Article</h1>
+    <form method="post" action="{{ url_for('articles_bp.edit_article', aid=article.aid) }}">
+        <label class="form-field"><span>Title</span><input type="text" name="title" value="{{ article.title }}" required></label>
+        <label class="form-field"><span>Content</span><textarea name="content" required>{{ article.content }}</textarea></label>
+        <label class="form-field">
+            <span>Category</span>
+            <select name="cid_fk" required>
+                {% for category in categories %}
+                    <option value="{{ category.cid }}" {% if category.cid == article.cid_fk %}selected{% endif %}>{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <input type="submit" value="Save Changes">
+    </form>
+{% endblock %}

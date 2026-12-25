@@ -1,0 +1,15 @@
+﻿{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="card page-narrow">
+    <h1>Create an account</h1>
+    <p class="subtitle">A simple place to keep your writing.</p>
+    <form method="post" action="{{ url_for('auth_bp.signup') }}">
+        <label class="form-field"><span>Username</span><input type="text" name="username" placeholder="Choose a username" required></label>
+        <label class="form-field"><span>Password</span><input type="password" name="password" placeholder="Choose a password" required></label>
+        <label class="form-field"><span>Email <small>(optional)</small></span><input type="email" name="email" placeholder="you@example.com"></label>
+        <input type="submit" value="Create account">
+    </form>
+    <p class="form-note">Already have an account? <a href="{{ url_for('auth_bp.login') }}">Log in</a></p>
+</section>
+{% endblock %}

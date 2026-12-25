@@ -1,0 +1,45 @@
+﻿{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <section class="home-hero">
+        <div class="home-hero-copy">
+            <p class="home-eyebrow">A community for ideas</p>
+            {% if user %}
+                <h1>Good to see you, {{ user.username|capitalize }}.</h1>
+            {% else %}
+                <h1>Read, learn, and share.</h1>
+            {% endif %}
+            <p class="home-intro">Find something interesting to read, explore a topic, or share an idea of your own.</p>
+            <div class="home-hero-actions">
+                <a class="button home-primary" href="{{ url_for('articles_bp.index') }}">Read articles</a>
+                <a class="home-text-link" href="{{ url_for('categories_bp.index') }}">Browse categories <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>
+    <section class="home-next">
+        <div class="home-section-heading">
+            <p class="eyebrow">Make yourself at home</p>
+            <h2>What would you like to do?</h2>
+        </div>
+        <div class="home-action-grid">
+            <a class="home-action-card" href="{{ url_for('articles_bp.index') }}">
+                <span class="home-action-number">01</span>
+                <h3>Catch up on articles</h3>
+                <p>See what the community has been writing.</p>
+                <span class="home-action-link">Browse articles →</span>
+            </a>
+            <a class="home-action-card" href="{{ url_for('categories_bp.index') }}">
+                <span class="home-action-number">02</span>
+                <h3>Explore a topic</h3>
+                <p>Find writing about the things you care about.</p>
+                <span class="home-action-link">View categories →</span>
+            </a>
+            <a class="home-action-card" href="{{ url_for('articles_bp.add_article') }}">
+                <span class="home-action-number">03</span>
+                <h3>Share something</h3>
+                <p>Write an article and add your voice to the community.</p>
+                <span class="home-action-link">Start writing →</span>
+            </a>
+        </div>
+    </section>
+{% endblock %}

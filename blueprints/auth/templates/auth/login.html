@@ -1,0 +1,16 @@
+﻿{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="card page-narrow">
+    <h1>Log in</h1>
+    <p class="subtitle">Log in to write and manage your articles.</p>
+    <form method="post" action="{{ url_for('auth_bp.login') }}">
+        <label class="form-field"><span>Username</span><input type="text" name="username" placeholder="Your username" required></label>
+        <label class="form-field"><span>Password</span><input type="password" name="password" placeholder="Your password" required></label>
+        {% if error %}<p class="error-message">{{ error }}</p>{% endif %}
+        <input type="submit" value="Log in">
+    </form>
+    <p class="form-note">Need an account? <a href="{{ url_for('auth_bp.signup') }}">Sign up</a></p>
+    <p class="form-note"><a href="{{ url_for('home_bp.index') }}">Continue as a guest</a></p>
+</section>
+{% endblock %}

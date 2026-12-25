@@ -1,0 +1,96 @@
+﻿# Flask Community Blog
+
+A small community blog built with Flask. Visitors can browse articles and categories without an account. Signed-in users can create and manage articles, and each article belongs to a category.
+
+## Features
+
+- Public home page, article list, and category browsing
+- Sign-up and login with Flask-Login
+- Create, edit, and delete article routes for signed-in users
+- Category selection when writing an article
+- Responsive pages styled with HTML and CSS
+
+## Built with
+
+- Python and Flask
+- Flask-SQLAlchemy and Flask-Migrate
+- Flask-Login and Flask-Bcrypt
+- MySQL with PyMySQL
+- Jinja templates and CSS
+
+## Setup
+
+These steps use PowerShell on Windows.
+
+1. Create and activate a virtual environment:
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+2. Install the project packages listed in `requirements.txt`:
+
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+3. Create a MySQL database named `blog_db`.
+
+4. Create `blueprints/.env` with your own database credentials and a private secret key:
+
+   ```env
+   DATABASE_URL=mysql+pymysql://YOUR_USER:YOUR_PASSWORD@localhost:3306/blog_db
+   SECRET_KEY=replace-with-a-long-random-value
+   ```
+
+   Keep this file private. The repository `.gitignore` excludes `.env` files.
+
+5. Create the `user` and `category` tables before applying the current migration. The existing migration creates the article table and its foreign keys, but it assumes these two tables already exist:
+
+   ```sql
+   USE blog_db;
+
+   CREATE TABLE `user` (
+       uid INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+       username VARCHAR(100) NOT NULL,
+       password VARCHAR(200) NOT NULL,
+       email VARCHAR(200)
+   );
+
+   CREATE TABLE category (
+       cid INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+       name VARCHAR(100) NOT NULL
+   );
+   ```
+
+6. Add the categories that should appear in the article form. For example:
+
+   ```sql
+   INSERT INTO category (name) VALUES
+       ('Programming'), ('Sports'), ('Technology'), ('Gaming'),
+       ('Education'), ('Lifestyle'), ('Others');
+   ```
+
+7. Apply the article migration and start the app:
+
+   ```powershell
+   flask --app run:flask_app db upgrade
+   python run.py
+   ```
+
+Open `http://127.0.0.1:5000/` in your browser.
+
+## Project layout
+
+- `blueprints/auth/` — sign-up, login, and logout
+- `blueprints/home/` — public home page
+- `blueprints/articles/` — article model, routes, and templates
+- `blueprints/categories/` — category model and browsing routes
+- `blueprints/templates/` — shared page layout
+- `blueprints/static/` — CSS and static files
+- `migrations/` — Flask-Migrate database revisions
+
+## Project description
+
+Flask Community Blog is a learning project for building a simple blog with Flask. It brings together user authentication, database models, categories, public article browsing, and Jinja templates in one app.
