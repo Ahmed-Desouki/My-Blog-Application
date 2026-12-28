@@ -1,8 +1,11 @@
-﻿from flask import request, render_template, redirect, url_for, Blueprint
+﻿from flask import request, render_template, redirect, url_for, Blueprint, current_app
 from flask_login import login_required, current_user
 from blueprints.articles.models import Article
 from blueprints.categories.models import Category
 from blueprints.app import db
+from werkzeug.utils import secure_filename
+import os
+import uuid
 
 articles_bp = Blueprint("articles_bp", __name__, template_folder="templates")
 
@@ -26,12 +29,27 @@ def add_article():
     if request.method == "POST":
         title = request.form["title"]
         content = request.form["content"]
+        image = request.files.get("image")
         cid_fk = request.form.get("cid_fk", type=int)
         Category.query.get_or_404(cid_fk)
-        article = Article(title=title, content=content, uid_fk=current_user.uid, cid_fk=cid_fk)
+
+        image_filename = None
+
+        if image and image.filename:
+            filename = secure_filename(image.filename)
+            filename = str(uuid.uuid4()) + "_" + filename
+
+            upload_folder = os.path.join(current_app.static_folder, "uploads")
+            os.makedirs(upload_folder, exist_ok=True)
+
+            image.save(os.path.join(upload_folder, filename))
+            image_filename = filename
+
+        article = Article(title=title, content=content, image=image_filename, uid_fk=current_user.uid, cid_fk=cid_fk)
         db.session.add(article)
         db.session.commit()
         return redirect(url_for("articles_bp.index"))
+
     return render_template("articles/add_article.html", categories=categories)
 
 
@@ -43,6 +61,17 @@ def edit_article(aid):
     if request.method == "POST":
         article.title = request.form["title"]
         article.content = request.form["content"]
+        image= request.files["image"]
+
+        if image and image.filename:
+            filename= secure_filename(image.filename)
+            filename= str(uuid.uuid4())+ "_" + filename
+
+            upload_folder = os.path.join(current_app.static_folder, "uploads")
+            image.save(os.path.join(upload_folder, filename))
+            
+            image_filename= filename
+            article.image= image_filename
         cid_fk = request.form.get("cid_fk", type=int)
         article.cid_fk = cid_fk
         db.session.commit()

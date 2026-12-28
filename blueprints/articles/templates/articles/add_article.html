@@ -1,10 +1,14 @@
-﻿{% extends "base.html" %}
+﻿
+{% extends "base.html" %}
 {% block title %}Add Article{% endblock %}
 {% block content %}
     <h1>Add Article</h1>
-    <form method="post" action="{{ url_for('articles_bp.add_article') }}">
+
+    <form method="post" action="{{ url_for('articles_bp.add_article') }}" enctype="multipart/form-data">
         <label class="form-field"><span>Title</span><input type="text" name="title" placeholder="Title" required></label>
+
         <label class="form-field"><span>Content</span><textarea name="content" placeholder="Write your article" required></textarea></label>
+
         <label class="form-field">
             <span>Category</span>
             <select name="cid_fk" required>
@@ -14,6 +18,9 @@
                 {% endfor %}
             </select>
         </label>
+
+        <label class="form-field"><span>Image</span><input type="file" name="image" accept="image/*"></label>
+
         <input type="submit" value="Create Article">
     </form>
 {% endblock %}

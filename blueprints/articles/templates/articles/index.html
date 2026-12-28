@@ -13,8 +13,15 @@
         {% for article in articles %}
             <article class="article-card">
                 <span class="category-pill">{{ category_names.get(article.cid_fk, "Unknown category") }}</span>
-                <h2 class="article-title">{{ article.title }}</h2>
-                <div class="article-content">{{ article.content }}</div>
+                
+            <h2 class="article-title">{{ article.title }}</h2>
+            {% if article.image %}
+                <div class="article-content">
+                    <img src="{{ url_for('static', filename='uploads/' + article.image) }}">
+                </div>
+            {% endif %}
+
+            <div class="article-content">{{ article.content }}</div>
                 {% if current_user.is_authenticated and current_user.uid == article.uid_fk %}
                     <div class="article-actions">
                         <a class="text-link" href="{{ url_for('articles_bp.edit_article', aid=article.aid) }}">Edit article</a>

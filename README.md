@@ -8,6 +8,7 @@ A small community blog built with Flask. Visitors can browse articles and catego
 - Sign-up and login with Flask-Login
 - Create, edit, and delete article routes for signed-in users
 - Category selection when writing an article
+- Image uploading for articles, with images displayed alongside article content
 - Responsive pages styled with HTML and CSS
 
 ## Built with
@@ -72,7 +73,17 @@ These steps use PowerShell on Windows.
        ('Education'), ('Lifestyle'), ('Others');
    ```
 
-7. Apply the article migration and start the app:
+7. Create an `uploads` folder inside `blueprints/static/` for storing uploaded article images:
+
+   ```text
+   blueprints/
+       static/
+           uploads/
+   ```
+
+   This folder is used to save uploaded images. The uploaded images themselves are excluded from GitHub, so each local installation should have its own uploads folder.
+
+8. Apply the article migration and start the app:
 
    ```powershell
    flask --app run:flask_app db upgrade
@@ -88,9 +99,9 @@ Open `http://127.0.0.1:5000/` in your browser.
 - `blueprints/articles/` — article model, routes, and templates
 - `blueprints/categories/` — category model and browsing routes
 - `blueprints/templates/` — shared page layout
-- `blueprints/static/` — CSS and static files
+- `blueprints/static/` — CSS and static files, including the uploads folder for article images
 - `migrations/` — Flask-Migrate database revisions
 
 ## Project description
 
-Flask Community Blog is a learning project for building a simple blog with Flask. It brings together user authentication, database models, categories, public article browsing, and Jinja templates in one app.
+A Flask community blog where visitors browse articles by category and users sign in to write, upload images and manage posts.

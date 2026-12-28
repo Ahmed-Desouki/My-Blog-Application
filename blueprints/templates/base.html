@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <title>{% block title %}My Blog{% endblock %} · My Blog</title>
 </head>
@@ -24,8 +25,32 @@
     <main class="page">
         {% block content %}{% endblock %}
     </main>
+    
     <footer class="site-footer">
-        <div class="footer-inner">A place for good ideas and useful conversations.</div>
+        <div class="footer-inner">
+            <div class="footer-about">
+                <h3>My Blog</h3>
+                <p>A place for sharing ideas, knowledge, and interesting conversations.</p>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Me</h3>
+                <p>
+                    <i class="fa-solid fa-phone"></i><a href="tel:">+201068085503</a>
+                </p>
+                <p>
+                    <i class="fa-solid fa-envelope"></i><a href="mailto:">ahmeddesouki23@gmail.com</a>
+                </p>
+                <p>
+                    <i class="fa-brands fa-github"></i><a href="https://github.com/Ahmed-Desouki" target="_blank">Ahmed-Desouki</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 My Blog. All rights reserved.</p>
+        </div>
     </footer>
+
 </body>
 </html>
