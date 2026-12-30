@@ -1,0 +1,16 @@
+﻿{% extends "base.html" %}
+{% block title %}Edit comment{% endblock %}
+{% block content %}
+    <section class="form-panel page-narrow">
+        <a class="back-link" href="{{ url_for('comments_bp.display_comments', aid=comment.aid_fk) }}">← Back to comments</a>
+        <p class="eyebrow">Your comment</p>
+        <h1>Edit comment</h1>
+        <form method="post" action="{{ url_for('comments_bp.edit_comment', com_id=comment.comment_id) }}">
+            <label class="form-field">
+                <span>Comment text</span>
+                <textarea name="content">{{ comment.comment_content }}</textarea>
+            </label>
+            <button class="button" type="submit">Save comment</button>
+        </form>
+    </section>
+{% endblock %}

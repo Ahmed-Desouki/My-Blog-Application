@@ -9,18 +9,16 @@ import uuid
 
 articles_bp = Blueprint("articles_bp", __name__, template_folder="templates")
 
-
 def article_page_context(articles):
     categories = Category.query.all()
     category_names = {category.cid: category.name for category in categories}
-    return {"articles": articles, "category_names": category_names}
-
+    return {"articles": articles, 
+            "category_names": category_names}
 
 @articles_bp.route("/")
 def index():
     articles = Article.query.all()
     return render_template("articles/index.html", **article_page_context(articles))
-
 
 @articles_bp.route("/add_article", methods=["GET", "POST"])
 @login_required
@@ -52,7 +50,6 @@ def add_article():
 
     return render_template("articles/add_article.html", categories=categories)
 
-
 @articles_bp.route("/edit_article/<int:aid>", methods=["GET", "POST"])
 @login_required
 def edit_article(aid):
@@ -77,7 +74,6 @@ def edit_article(aid):
         db.session.commit()
         return redirect(url_for("articles_bp.index"))
     return render_template("articles/edit_article.html", article=article, categories=categories)
-
 
 @articles_bp.route("/delete_article/<int:aid>", methods=["POST"])
 @login_required

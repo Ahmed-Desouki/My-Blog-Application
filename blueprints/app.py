@@ -26,11 +26,13 @@ def create_app():
     from blueprints.home.routes import home_bp
     from blueprints.articles.routes import articles_bp
     from blueprints.categories.routes import categories_bp
+    from blueprints.comments.routes import comments_bp
 
     app.register_blueprint(auth_bp, url_prefix="/")
     app.register_blueprint(home_bp, url_prefix="/home")
     app.register_blueprint(categories_bp, url_prefix="/categories")
     app.register_blueprint(articles_bp, url_prefix="/articles")
+    app.register_blueprint(comments_bp, url_prefix="/comments")
 
     login_manager.login_view = "auth_bp.signup"
     Migrate(app, db)

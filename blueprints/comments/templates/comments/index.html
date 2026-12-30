@@ -1,0 +1,52 @@
+﻿{% extends "base.html" %}
+{% block title %}Comments · {{ article.title }}{% endblock %}
+{% block content %}
+    <section class="comments-heading">
+        <a class="back-link" href="{{ url_for('articles_bp.index') }}">← Back to articles</a>
+        <p class="eyebrow">Community discussion</p>
+        <h1>Comments</h1>
+        <p class="subtitle">Join the conversation about “{{ article.title }}”.</p>
+    </section>
+
+    <article class="commented-article-card">
+        <p class="eyebrow">Article</p>
+        <h2>{{ article.title }}</h2>
+        {% if article.image %}
+            <div class="comment-article-image-frame">
+                <img class="comment-article-image" src="{{ url_for('static', filename='uploads/' + article.image) }}" alt="Image for {{ article.title }}">
+            </div>
+        {% endif %}
+        <div class="commented-article-content">{{ article.content }}</div>
+    </article>
+
+    <section class="comments-list">
+        {% for comment in comments %}
+            <article class="comment-card">
+                <div class="comment-heading">
+                    <span class="comment-author">{{ user_lookup[comment.uid_fk] }}</span>
+                </div>
+                <p class="comment-text">{{ comment.comment_content }}</p>
+                {% if current_user.is_authenticated and current_user.uid == comment.uid_fk %}
+                    <div class="comment-actions">
+                        <a class="text-link" href="{{ url_for('comments_bp.edit_comment', com_id=comment.comment_id) }}">Edit comment</a>
+                        <form class="inline-form" method="post" action="{{ url_for('comments_bp.delete_comment', com_id=comment.comment_id) }}">
+                            <button class="button-danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </section>
+
+    <section class="comment-form-card">
+        <p class="eyebrow">Join the discussion</p>
+        <h2>Add a comment</h2>
+        <form method="post" action="{{ url_for('comments_bp.add_comment', aid=aid) }}">
+            <label class="form-field">
+                <span>Your comment</span>
+                <textarea name="content" placeholder="Write a comment..."></textarea>
+            </label>
+            <button class="button" type="submit">Post comment</button>
+        </form>
+    </section>
+{% endblock %}

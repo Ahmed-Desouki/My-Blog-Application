@@ -1,11 +1,9 @@
-﻿from flask import request, render_template, redirect, url_for, Blueprint
-from flask_login import login_required, current_user
+﻿from flask import request, render_template, Blueprint
 from blueprints.categories.models import Category
 from blueprints.articles.models import Article
 from blueprints.app import db
 
 categories_bp = Blueprint("categories_bp", __name__, template_folder="templates")
-
 
 @categories_bp.route("/")
 def index():

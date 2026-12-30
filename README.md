@@ -1,6 +1,6 @@
 ﻿# Flask Community Blog
 
-A small community blog built with Flask. Visitors can browse articles and categories without an account. Signed-in users can create and manage articles, and each article belongs to a category.
+A small community blog built with Flask. Visitors can browse articles, categories, and discussions without an account. Signed-in users can write articles, add optional images, and join discussions with comments.
 
 ## Features
 
@@ -9,6 +9,7 @@ A small community blog built with Flask. Visitors can browse articles and catego
 - Create, edit, and delete article routes for signed-in users
 - Category selection when writing an article
 - Image uploading for articles, with images displayed alongside article content
+- Public article discussions, with signed-in users able to add, edit, and delete their comments
 - Responsive pages styled with HTML and CSS
 
 ## Built with
@@ -83,7 +84,7 @@ These steps use PowerShell on Windows.
 
    This folder is used to save uploaded images. The uploaded images themselves are excluded from GitHub, so each local installation should have its own uploads folder.
 
-8. Apply the article migration and start the app:
+8. Apply the database migrations and start the app:
 
    ```powershell
    flask --app run:flask_app db upgrade
@@ -97,6 +98,7 @@ Open `http://127.0.0.1:5000/` in your browser.
 - `blueprints/auth/` — sign-up, login, and logout
 - `blueprints/home/` — public home page
 - `blueprints/articles/` — article model, routes, and templates
+- `blueprints/comments/` — comment model, routes, and templates
 - `blueprints/categories/` — category model and browsing routes
 - `blueprints/templates/` — shared page layout
 - `blueprints/static/` — CSS and static files, including the uploads folder for article images
@@ -104,4 +106,4 @@ Open `http://127.0.0.1:5000/` in your browser.
 
 ## Project description
 
-A Flask community blog where visitors browse articles by category and users sign in to write, upload images and manage posts.
+A Flask community blog where visitors browse articles by category and read discussions, while signed-in users can write posts, upload images, and comment.
